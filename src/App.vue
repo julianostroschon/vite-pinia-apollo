@@ -1,5 +1,13 @@
 <script setup lang="ts">
+import { useQuery } from '@vue/apollo-composable'
 import HelloWorld from './components/HelloWorld.vue'
+
+import { computed } from 'vue'
+import { PingDocument } from './graphql/generated/graphql'
+
+const { result } = useQuery<{ping: string}>(PingDocument);
+
+const res = computed(() => result.value?.ping || []);
 </script>
 
 <template>
@@ -9,6 +17,7 @@ import HelloWorld from './components/HelloWorld.vue'
     </a>
     <a href="https://vuejs.org/" target="_blank">
       <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
+      {{ res }}
     </a>
   </div>
   <HelloWorld msg="Vite + Vue" />
