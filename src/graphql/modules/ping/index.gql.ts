@@ -1,4 +1,4 @@
-import type * as Types from "../../modules/src/graphql/modules";
+import type * as Types from "../../generated/graphql";
 
 import type { TypedDocumentNode as DocumentNode } from "@graphql-typed-document-node/core";
 export type PingQueryVariables = Types.Exact<{ [key: string]: never }>;

@@ -16,11 +16,11 @@ const config: CodegenConfig = {
       },
       plugins: [{ add: { content: '// @ts-nocheck' } }],
     },
-    'modules/': {
+    './src/graphql/generated': {
       preset: 'near-operation-file',
       presetConfig: {
         extension: '.gql.ts',
-        baseTypesPath: 'src/graphql/modules',
+        baseTypesPath: './graphql.ts',
       },
       config: {
         useTypeImports: true,
